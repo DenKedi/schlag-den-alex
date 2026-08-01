@@ -1,0 +1,22 @@
+{
+  "name": "schlag-den-alex",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "prepare:minigames": "node scripts/build-minigame-registry.mjs",
+    "dev": "pnpm prepare:minigames && pnpm --filter @sda/shared build && concurrently -n shared,server,web -c magenta,cyan,yellow \"pnpm --filter @sda/shared dev\" \"pnpm --filter @sda/server dev\" \"pnpm --filter @sda/web dev\"",
+    "typecheck": "pnpm prepare:minigames && pnpm --filter @sda/shared build && pnpm -r typecheck",
+    "test": "pnpm prepare:minigames && pnpm --filter @sda/shared build && pnpm -r test",
+    "build": "pnpm prepare:minigames && pnpm --filter @sda/shared build && pnpm --filter @sda/server build && pnpm --filter @sda/web build",
+    "start": "pnpm --filter @sda/server start",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
